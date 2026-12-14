@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Rat Map — 311 rodent complaints</title>
+<meta name="description" content="A consolidated, filterable map of rat complaints from US city 311 systems: New York, Chicago and Boston.">
+<meta property="og:title" content="US Rat Map — 311 rodent complaints">
+<meta property="og:description" content="Rat complaints from NYC, Chicago and Boston 311 data on one map. Filter by city and date, export CSV.">
+<meta property="og:image" content="https://aikyaam.github.io/rat-map/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐀</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">311 · public data</p>
+    <h1>US Rat Map</h1>
+    <p class="sub">Rat complaints from city 311 systems, standardized and mapped. Filter, explore, export.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filters">
+    <div class="cities" id="cities"></div>
+    <div class="dates">
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+    </div>
+    <button id="load" type="button">Load map</button>
+    <button id="csv" type="button" class="ghost" disabled>Download CSV</button>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+
+  <section class="stats" id="stats" hidden>
+    <div><b id="count">0</b><span>complaints</span></div>
+    <div><b id="cityCount">0</b><span>cities</span></div>
+    <div><b id="range">—</b><span>date range</span></div>
+  </section>
+
+  <div id="map" class="map" role="img" aria-label="Map of rat complaints"></div>
+
+  <section class="notes">
+    <h2>Coverage &amp; method</h2>
+    <ul id="coverage"></ul>
+    <p>
+      Each record keeps its city's original complaint classification next to the standardized
+      type. Coordinates come from the city's own 311 dataset; rows without coordinates are
+      excluded from the map and the CSV. Complaint volume is not the same as rat population.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Data: <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9" target="_blank" rel="noopener">NYC 311</a>,
+      <a href="https://data.cityofchicago.org/Service-Requests/311-Service-Requests/v6vf-nfxy" target="_blank" rel="noopener">Chicago 311</a>,
+      <a href="https://data.boston.gov/dataset/311-service-requests" target="_blank" rel="noopener">Boston 311</a>.
+      Source code: <a href="https://github.com/aikyaam/rat-map" target="_blank" rel="noopener">github.com/aikyaam/rat-map</a>.
+      Built for <a href="https://poidh.xyz/base/bounty/1570" target="_blank" rel="noopener">poidh bounty #1570</a>.
+    </p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="sources.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

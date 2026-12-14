@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #10110f;
+    color: #f5f2e9;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+    position: relative;
+    padding: 62px 64px;
+    border-bottom: 10px solid #b6e83a;
+  }
+  .glow { position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(182,232,58,.35), transparent 65%); }
+  .kicker { color: #b6e83a; font-size: 22px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; position: relative; }
+  h1 { font-size: 138px; line-height: .86; letter-spacing: -.06em; font-weight: 900; margin-top: 30px; position: relative; }
+  h1 span { color: #b6e83a; }
+  .sub { margin-top: 34px; font-size: 30px; color: #c9c5b8; position: relative; }
+  .chips { position: absolute; left: 64px; bottom: 96px; display: flex; gap: 12px; }
+  .chip { font-size: 22px; font-weight: 800; padding: 10px 18px; border-radius: 999px; color: #10110f; }
+  .foot { position: absolute; left: 64px; bottom: 52px; color: #6c6a62; font-size: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <p class="kicker">311 · public data</p>
+  <h1>US <span>Rat</span><br>Map</h1>
+  <p class="sub">Rat complaints from city 311 systems, on one map.</p>
+  <div class="chips">
+    <span class="chip" style="background:#7bbf18">NYC</span>
+    <span class="chip" style="background:#e8508f">Chicago</span>
+    <span class="chip" style="background:#f08a3c">Boston</span>
+  </div>
+  <p class="foot">aikyaam.github.io/rat-map · bounty #1570</p>
+</body>
+</html>
